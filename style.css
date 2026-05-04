@@ -1,0 +1,227 @@
+
+:root {
+    --bg-color: #ffffff;
+    --text-main: #1e293b; /* Dark Navy/Black */
+    --text-muted: #64748b;
+    --card-bg: #ffffff;
+    --border-color: #f1f5f9;
+}
+
+/* Jab Dark Mode ON ho, tab variables ki value badal do */
+body.dark-mode {
+    --bg-color: #0f172a; /* Deep Dark Blue */
+    --text-main: #f8fafc; /* White/Light Grey */
+    --text-muted: #94a3b8;
+    --card-bg: #1e293b;
+    --border-color: #334155;
+}
+
+/* Ab poori website par ye variables apply karo */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    transition: background 0.3s, color 0.3s;
+}
+
+.food-card {
+    background-color: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+}
+
+h1, h2, h3, .serif {
+    color: var(--text-main);
+}
+
+p, .text-slate-400 {
+    color: var(--text-muted) !important;
+}
+
+:root { 
+    --navy: #0A192F; 
+    --red: #B22234; 
+    --gold: #C5A059; 
+}
+
+body { 
+    font-family: 'Outfit', sans-serif; 
+    background: #fdfdfd; 
+    overflow-x: hidden; 
+}
+
+.serif { 
+    font-family: 'Cinzel', serif; 
+}
+
+/* Indicators */
+.veg-indicator { 
+    border: 1px solid #10b981; 
+    color: #10b981; 
+    padding: 2px 6px; 
+    font-size: 10px; 
+    border-radius: 4px; 
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.nonveg-indicator { 
+    border: 1px solid #ef4444; 
+    color: #ef4444; 
+    padding: 2px 6px; 
+    font-size: 10px; 
+    border-radius: 4px; 
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Card Animations */
+.food-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+}
+
+.food-card:hover { 
+    transform: translateY(-12px); 
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.flag-gradient { 
+    background: linear-gradient(135deg, var(--navy) 0%, #1a365d 100%); 
+}
+
+/* --- WORLD TOUR ANIMATION LOGIC --- */
+
+/* Infinite Scrolling Marquee */
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-400%); }
+}
+
+.animate-marquee {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+}
+
+/* Speed up flags on icon hover */
+.group:hover .animate-marquee {
+    animation-duration: 15s;
+}
+
+/* Smooth Scrolling for Categories */
+.category-scroll { 
+    -ms-overflow-style: none; 
+    scrollbar-width: none; 
+    scroll-behavior: smooth;
+}
+
+.category-scroll::-webkit-scrollbar { 
+    display: none; 
+}
+
+/* --- SIDEBAR FIXES --- */
+/* 1. Sidebar ko slide karwane ke liye */
+#sidebar.open {
+    transform: translateX(0) !important;
+}
+
+/* 2. Overlay ko dikhane ke liye */
+#overlay.show {
+    display: block !important;
+    opacity: 1 !important;
+}
+
+/* 3. Hamburger icon ko 'X' banane ke liye (Optional) */
+.menu-active #bar1 { transform: translateY(8px) rotate(45deg); }
+.menu-active #bar2 { opacity: 0; }
+.menu-active #bar3 { transform: translateY(-8px) rotate(-45deg); }
+
+/* --- Splash Screen Upgrade: Apple-style Glassmorphism --- */
+
+/* --- New Mehul's Liberty Grills Splash Screen (Custom Image) --- */
+
+#splash-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    
+    /* 1. **IMAGE** - यहाँ हम तुम्हारी इमेज को बैकग्राउंड में लगा रहे हैं */
+    background: linear-gradient(rgba(0, 4, 36, 0.87), rgba(0, 4, 36, 0.87)), url('image_4.png') !important; /* <--- सुनिश्चित करो कि इमेज इसी नाम से फोल्डर में हो */
+    background-size: cover !important; /* पूरी स्क्रीन पर फैलेगी */
+    background-position: center center; /* बीच में रहेगी */
+    background-repeat: no-repeat; /* दोहराई नहीं जाएगी */
+
+
+    /* 3. **layout** - टेक्स्ट को बीच में सेट करो */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    
+    /* Transition for smooth hide */
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 4. **TEXT FIXES** - नई इमेज के ऊपर टेक्स्ट को साफ दिखाने के लिए */
+
+#typewriter {
+    font-size: 4rem; /* थोड़ा और बड़ा */
+    font-weight: 900;
+    color: white; 
+    font-family: 'Cinzel', serif; /* तुम्हारी हेडर वाली फोंट */
+    letter-spacing: -2px;
+    margin: 0;
+    /* टेक्स्ट के पीछे एक गहरी छाया (Glow) ताकि वो इमेज पर न छिपे */
+    text-shadow: 
+        0 0 15px rgba(10, 25, 47, 0.8), /* नेवी ग्लो */
+        0 0 30px rgba(10, 25, 47, 0.6);
+}
+
+/* Red text highlight for Mehul's */
+.highlight-red {
+    color: #B22234 !important; /* वही गहरा लाल */
+    text-shadow: 0 0 15px rgba(178, 34, 52, 0.6); /* लाल ग्लो */
+}
+
+/* Entry Animation for Main Content (zoom-in-final is already defined) */
+
+#order-success {
+    /* पुराना background-color हटाकर यह लगाओ */
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('image_4.png') !important;
+    
+    background-size: cover !important;
+    background-position: top center !important;
+    background-repeat: no-repeat !important;
+    
+    /* बाकी चीज़ें वैसी ही रहेंगी */
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none; /* JS इसे बाद में flex कर देगा */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+}
+/* World Tour Page Styles */
+#heritage-screen {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.country-pill.active {
+    background-color: var(--navy) !important;
+    color: white !important;
+    border-color: var(--navy) !important;
+}
+
+/* Home hide transition */
+.hidden-home {
+    display: none !important;
+}

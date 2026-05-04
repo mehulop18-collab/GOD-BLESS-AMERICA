@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mehul's Liberty Grills | Premium Fusion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+
+<!-- 1. अदृश्य परत (Interaction Layer) - यह क्लिक और टच पकड़ने के लिए है -->
+<div id="interaction-layer" style="position: fixed; inset: 0; z-index: 10001; cursor: pointer;"></div>
+
+<!-- 2. ऑडियो फाइल (Check: file name should be welcome.mp3) -->
+<audio id="welcome-audio" src="welcome.mp3" preload="auto"></audio>
+
+<!-- 3. Splash Screen (Glassmorphism Design) -->
+<div id="splash-screen" style="position: fixed; inset: 0; z-index: 10000; background: #0A192F; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: all 1s ease;">
+    <div class="text-center" style="padding: 20px;">
+        <h1 id="typewriter" style="font-size: 3rem; font-weight: 800; color: white; font-family: serif; letter-spacing: -1px; text-align: center;"></h1>
+        <p id="tap-hint" style="color: rgba(255,255,255,0.6); margin-top: 20px; font-size: 14px; font-weight: 600; text-transform: uppercase; text-shadow: 0 2px 4px rgba(0,0,0,0.5); animation: pulse 2s infinite;">
+           Tap anywhere or press ENTER
+        </p>
+    </div>
+</div>
+
+<!-- 4. Main Content Wrapper -->
+<div id="main-content" style="opacity: 0; transform: scale(0.95); transition: all 1s ease; pointer-events: none;">
+    <!-- यहाँ अपना पुराना सारा कोड (Header, Nav, Hero section) डालो -->
+</div>
+
+<style>
+    @keyframes pulse {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 0.8; }
+    }
+    @media (max-width: 640px) {
+        #typewriter { font-size: 2rem !important; }
+    }
+</style>
+
+
+    
+    <!-- Hamburger Icon (Main Screen par) -->
+<button onclick="toggleMenu()" class="fixed top-5 left-5 z-[100] p-3 bg-white/80 backdrop-blur-md rounded-2xl shadow-lg border border-white/20 active:scale-95 transition-transform">
+    <div class="w-6 h-0.5 bg-[--navy] mb-1.5 transition-all" id="bar1"></div>
+    <div class="w-4 h-0.5 bg-[--navy] mb-1.5 transition-all" id="bar2"></div>
+    <div class="w-6 h-0.5 bg-[--navy] transition-all" id="bar3"></div>
+</button>
+
+<!-- Sidebar Menu -->
+<div id="sidebar" class="fixed inset-y-0 left-0 w-[280px] bg-white/90 backdrop-blur-2xl z-[90] shadow-2xl -translate-x-full transition-transform duration-500 cubic-bezier(0.4, 0, 0.2, 1) flex flex-col border-r border-white/20">
+    
+    <!-- User Profile Section -->
+    <div class="p-8 pb-4 mt-16">
+        <div class="w-16 h-16 bg-[--navy] rounded-2xl mb-4 flex items-center justify-center text-white text-2xl font-bold shadow-lg">M</div>
+        <h2 class="serif text-xl text-[--navy]">Welcome, Mehul</h2>
+        <p class="text-xs text-slate-400 font-bold uppercase tracking-widest">Premium Member</p>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 px-4 space-y-2 mt-4">
+        <a href="#" class="flex items-center gap-4 p-4 hover:bg-[--navy]/5 rounded-2xl transition group">
+            <span class="text-xl group-hover:scale-110 transition">📦</span>
+            <span class="text-sm font-semibold text-slate-700">My Orders</span>
+        </a>
+        <a href="#" class="flex items-center gap-4 p-4 hover:bg-[--navy]/5 rounded-2xl transition group">
+            <span class="text-xl group-hover:scale-110 transition">❤️</span>
+            <span class="text-sm font-semibold text-slate-700">Favorites</span>
+        </a>
+        <a href="#" class="flex items-center gap-4 p-4 hover:bg-[--navy]/5 rounded-2xl transition group">
+            <span class="text-xl group-hover:scale-110 transition">📍</span>
+            <span class="text-sm font-semibold text-slate-700">Addresses</span>
+        </a>
+        <a href="#" class="flex items-center gap-4 p-4 hover:bg-[--navy]/5 rounded-2xl transition group">
+            <span class="text-xl group-hover:scale-110 transition">🎟️</span>
+            <span class="text-sm font-semibold text-slate-700">Offers & Coupons</span>
+        </a>
+    </nav>
+
+    <!-- Bottom Features (Dark Mode) -->
+    <div class="p-6 border-t border-slate-100">
+        <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl">
+            <span class="text-xs font-bold text-slate-500 uppercase">Dark Mode</span>
+            <button onclick="toggleDarkMode()" class="w-12 h-6 bg-slate-200 rounded-full relative p-1 transition-colors" id="mode-toggle">
+                <div class="w-4 h-4 bg-white rounded-full shadow-md transition-transform" id="toggle-circle"></div>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Overlay (Bahar click karne par menu band ho jaye) -->
+<div id="overlay" onclick="toggleMenu()" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-[80] hidden opacity-0 transition-opacity duration-500"></div>
+
+    <audio id="sound-click" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+    <audio id="sound-pop" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+    <audio id="sound-success" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3"></audio>
+
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-slate-100 p-5 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="serif text-2xl font-bold">
+                <span class="text-[--red]">MEHUL'S</span> <span class="text-[--navy]">LIBERTY GRILLS</span>
+            </div>
+            
+            <div class="flex gap-4 bg-slate-100 p-1 rounded-full px-4 shrink-0">
+                <button onclick="setDiet('all')" class="diet-btn text-[10px] font-bold px-4 py-2 rounded-full bg-[--navy] text-white">ALL</button>
+                <button onclick="setDiet('veg')" class="diet-btn text-[10px] font-bold px-4 py-2 rounded-full hover:bg-white transition">VEG</button>
+                <button onclick="setDiet('non-veg')" class="diet-btn text-[10px] font-bold px-4 py-2 rounded-full hover:bg-white transition">NON-VEG</button>
+                <!-- Sort By Container -->
+<div class="relative inline-block text-left group">
+    <!-- Main Button -->
+    <button class="flex items-center gap-2 px-4 py-2 bg-[--navy] border border-white/10 rounded-xl text-white text-sm font-medium hover:bg-white/5 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
+        Sort By
+    </button>
+
+    <!-- Dropdown Menu (Appears on Hover) -->
+    <div class="absolute right-0 w-48 mt-2 origin-top-right bg-[#1a1c2e] border border-white/10 rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+        <div class="p-2 space-y-1">
+            
+
+            
+            <!-- Option: Popularity -->
+            <button onclick="sortMenu('Popularity')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-white/70 hover:text-white hover:bg-white/5 text-sm transition-colors text-left">
+                Popularity
+                <span class="text-[--red] text-[10px] font-bold">HOT</span>
+            </button>
+
+            <!-- Option: Price Low to High -->
+            <button  onclick="sortMenu('low-to-high')" class="w-full flex items-center px-3 py-2.5 rounded-lg text-white/70 hover:text-white hover:bg-white/5 text-sm transition-colors text-left">
+                Price: Low to High
+            </button>
+
+            <!-- Option: Price High to Low -->
+            <button  onclick="sortMenu('high-to-low')" class="w-full flex items-center px-3 py-2.5 rounded-lg text-white/70 hover:text-white hover:bg-white/5 text-sm transition-colors text-left">
+                Price: High to Low
+            </button>
+
+           <!-- Option: Rating -->
+           <button onclick="sortMenu('Rating')" class="w-full flex items-center px-3 py-2.5 rounded-lg text-white/70 hover:text-white hover:bg-white/5 text-sm transition-colors text-left">
+            Rating (High to Low)
+
+            <!-- Separator Line -->
+<div class="h-px bg-white/10 my-1"></div>
+
+<!-- Reset Option -->
+<button onclick="resetMenu()" class="w-full flex items-center gap-2 px-3 py-2.5 rounded-lg text-[--red] hover:bg-white/5 text-sm font-bold transition-colors text-left">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+    Reset to Default
+</button>
+        </div>
+    </div>
+</div>
+            </div>
+            
+        </div>
+
+        <div class="max-w-7xl mx-auto mt-4 overflow-x-auto category-scroll flex gap-3 pb-2" id="category-container"></div>
+   
+
+
+        
+        <!-- Search & Filter Section -->
+        <div class="max-w-7xl mx-auto mt-6 flex flex-col md:flex-row gap-4 items-center px-2">
+            <div class="relative flex-1 w-full">
+                <input type="text" id="menu-search" oninput="handleSearch()" placeholder="Search for dishes..." 
+                       class="w-full p-4 pl-12 pr-12 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-[--navy] outline-none transition shadow-sm">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 opacity-40 text-xl">🔍</span>
+                
+                <!-- Cross Icon Button -->
+                <button id="clear-search" onclick="clearSearch()" 
+                        class="absolute right-4 top-1/2 -translate-y-1/2 hidden text-slate-400 hover:text-[--red] transition text-2xl font-bold">
+                    &times;
+                </button>
+            </div>
+             <!-- 2. Action Buttons Group (Right side - World Tour + Cart) -->
+    <div class="flex items-center gap-3 w-full md:w-auto">
+
+                    <!-- Floating Cart Trigger -->
+                    <div class="bg-[--navy] text-white px-6 py-6 rounded-3xl flex items-center gap-3 cursor-pointer hover:bg-red-600 transition shadow-lg shrink-0" onclick="toggleCart()">
+                        <span class="text-xl">🛒</span>
+                        <span id="cart-count" class="font-bold">0</span>
+                        <span class="text-xs uppercase tracking-widest font-bold border-l pl-3 border-white/20">View Cart</span>
+                    </div>
+                </div>
+        
+                <div onclick="openGlobalTour()" class="group relative bg-[--navy] border border-slate-200 text-[--navy] px-2 py-3 rounded-2xl flex items-center gap-3 cursor-pointer hover:bg-[--navy] hover:text-white transition-all duration-500 shadow-lg shrink-0 overflow-hidden">
+    
+                    <div class="absolute inset-0 bg-[--red] opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                    
+                    <span class="text-2xl z-10 block group-hover:rotate-[360deg] transition-transform duration-1000 ease-out">🌍</span>
+                    
+                    <div class="flex flex-col flex-1 z-10 overflow-hidden">
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-[13px] font-black tracking-[0.3em] uppercase leading-none text-white">World</span>
+                            <span class="text-[13px] font-black tracking-[0.3em] uppercase leading-none mt-1 text-[--red] group-hover:text-white">Heritage</span>
+                        </div>
+        
+                    
+                    <span class="absolute top-2 right-2 flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[--red] opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-[--red]"></span>
+                    </span>
+
+                    <div class="relative w-full h-4 mt-1.5 overflow-hidden">
+                        <div class="absolute inset-0 flex items-center gap-4 animate-marquee group-hover:animate-marquee-fast 0space-nowrap">
+               
+                            
+                            <img src="https://flagcdn.com/w40/us.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/it.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/jp.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/mx.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/tr.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/fr.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/th.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/cn.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/gr.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/in.png" class="h-6 w-auto object-contain">
+                    
+                            <img src="https://flagcdn.com/w40/us.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/it.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/jp.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/mx.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/tr.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/fr.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/th.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/cn.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/gr.png" class="h-6 w-auto object-contain">
+                            <img src="https://flagcdn.com/w40/in.png" class="h-6 w-auto object-contain">
+                    
+
+                        </div>
+                        
+                    </div>
+                    <span class="text-[13px] font-black tracking-[0.2em] uppercase leading-none mt-1 text-[#D4AF37] group-hover:text-white">The World's Pantry</span>
+            
+                </div>
+
+
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" id="menu-grid"></main>
+
+    <div id="order-success" class="fixed inset-0 bg-[--navy] z-[200] hidden flex-col items-center justify-center text-center p-6">
+        
+        <h2 class="serif text-5xl md:text-7xl text-white mb-4">CONGRATULATIONS!</h2>
+        <div class="h-1 w-32 bg-[--red] mb-6 mx-auto"></div>
+        <p class="text-white text-xl md:text-2xl font-light max-w-lg">
+            Your order is being prepared with patriotic precision. <br>
+            <span class="font-bold text-[--gold] mt-4 block">Thank you for ordering from Mehul's Liberty Grills!</span>
+        </p>
+        <button onclick="closeSuccess()" class="mt-12 border border-white/30 text-white px-10 py-4 rounded-full hover:bg-white hover:text-[--navy] transition font-bold tracking-widest text-xs">RETURN TO MENU</button>
+    </div>
+
+    <div id="modal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden z-[100] flex items-center justify-center p-4">
+        <div class="bg-white max-w-xl w-full rounded-[2.5rem] overflow-hidden" id="modal-body"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
